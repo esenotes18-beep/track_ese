@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESE × IIT Delhi — Elite Study Architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,900;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4ef;
+    --surface: #ffffff;
+    --surface2: #efefea;
+    --surface-dark: #1c1c1a;
+    --surface-dark2: #2a2a26;
+    --border: #e0dfd8;
+    --border-dark: #333330;
+    --yellow: #e8ff47;
+    --yellow-deep: #d4f000;
+    --yellow-dim: rgba(232,255,71,0.15);
+    --dark: #1c1c1a;
+    --dark2: #2d2d29;
+    --red: #ff4545;
+    --green: #2dcc70;
+    --orange: #ff8c00;
+    --blue: #3a7bff;
+    --text: #1c1c1a;
+    --text-on-dark: #f0efe8;
+    --muted: #8a8a80;
+    --muted-dark: #5a5a55;
+    --case1: #e8ff47;
+    --case2: #1c1c1a;
+    --case3: #3a7bff;
+    --accent: #e8ff47;
+    --accent2: #3a7bff;
+    --accent3: #2dcc70;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 48px 40px 36px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    background: var(--dark);
+  }
+
+  .hero::after {
+    content: 'ESE';
+    position: absolute;
+    right: -10px;
+    top: -20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 180px;
+    font-weight: 900;
+    color: rgba(232,255,71,0.05);
+    pointer-events: none;
+    letter-spacing: -8px;
+    line-height: 1;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    background: rgba(232,255,71,0.1);
+    border: 1px solid rgba(232,255,71,0.25);
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--yellow);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(30px, 5.5vw, 56px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -2.5px;
+    color: #fff;
+  }
+
+  h1 span { color: var(--yellow); }
+
+  .subtitle {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted-dark);
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.65;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ===== PRINCIPLES BAR ===== */
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    border-bottom: 1px solid var(--border);
+    background: var(--dark2);
+  }
+
+  .principle {
+    padding: 18px 22px;
+    border-right: 1px solid var(--border-dark);
+    transition: background 0.15s;
+  }
+
+  .principle:last-child { border-right: none; }
+  .principle:hover { background: rgba(232,255,71,0.04); }
+
+  .principle-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted-dark);
+    margin-bottom: 5px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .principle-val {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--yellow);
+    letter-spacing: -0.5px;
+  }
+
+  /* ===== MAIN NAV ===== */
+  .main-nav {
+    display: flex;
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .main-nav::-webkit-scrollbar { display: none; }
+
+  .main-nav-tab {
+    padding: 15px 24px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    transition: all 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+  }
+
+  .main-nav-tab.active {
+    color: var(--dark);
+    border-bottom-color: var(--yellow);
+    background: rgba(232,255,71,0.06);
+    font-weight: 500;
+  }
+
+  .main-nav-tab:hover { color: var(--dark); background: var(--surface2); }
+
+  .main-panel { display: none; }
+  .main-panel.active { display: block; animation: slideIn 0.25s ease; }
+
+  /* ===== SCHEDULE TABS ===== */
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    padding: 16px 28px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+    transition: all 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .tab.active[data-case="1"] { color: #5a6e00; border-bottom-color: var(--yellow); background: rgba(232,255,71,0.08); }
+  .tab.active[data-case="2"] { color: var(--dark); border-bottom-color: var(--dark); background: rgba(28,28,26,0.06); }
+  .tab.active[data-case="3"] { color: var(--blue); border-bottom-color: var(--blue); background: rgba(58,123,255,0.06); }
+  .tab:hover { color: var(--dark); background: var(--surface2); }
+
+  .case-panel { display: none; }
+  .case-panel.active { display: block; animation: slideIn 0.25s ease; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ===== CASE HEADER ===== */
+  .case-header {
+    padding: 28px 40px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: var(--surface);
+  }
+
+  /* Case 1 header: yellow card style */
+  .case-header[data-case="1"] { background: var(--yellow); }
+  .case-header[data-case="1"] .case-title { color: #1a1a00; }
+  .case-header[data-case="1"] .case-meta { color: rgba(28,28,0,0.55); }
+  .case-header[data-case="1"] .stat-label { color: rgba(28,28,0,0.5); }
+
+  /* Case 2 header: dark card style */
+  .case-header[data-case="2"] { background: var(--dark); }
+  .case-header[data-case="2"] .case-title { color: #fff; }
+  .case-header[data-case="2"] .case-meta { color: var(--muted-dark); }
+  .case-header[data-case="2"] .stat-label { color: var(--muted-dark); }
+
+  .case-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  [data-case="3"] .case-title { color: var(--blue); }
+
+  .case-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+    line-height: 1.7;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .stats-row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .stat { text-align: right; }
+
+  .stat-num {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ===== SCHEDULE TIMELINE ===== */
+  .schedule { padding: 0 40px 40px; background: var(--bg); }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: 86px 1fr;
+    gap: 0;
+    margin-top: 28px;
+  }
+
+  .time-col { padding-top: 2px; }
+
+  .time-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    height: 76px;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 4px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .blocks-col {
+    border-left: 2px solid var(--border);
+    padding-left: 20px;
+  }
+
+  .block {
+    min-height: 76px;
+    padding: 12px 14px 12px 16px;
+    margin-bottom: 3px;
+    border-left: 3px solid transparent;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    transition: all 0.15s;
+  }
+
+  .block:hover { transform: translateX(2px); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+
+  .block-type {
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    font-weight: 500;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .block-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.3;
+    letter-spacing: -0.2px;
+  }
+
+  .block-detail {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.55;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .block-duration {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    background: var(--surface2);
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Block type colors — adapted to light bg */
+  .block.deep-work { border-left-color: #3a7bff; background: rgba(58,123,255,0.05); }
+  .block.deep-work .block-type { color: #3a7bff; }
+  .block.deep-work .block-title { color: #1a3a80; }
+
+  .block.activation { border-left-color: #8a6e00; background: rgba(232,255,71,0.18); }
+  .block.activation .block-type { color: #6a5500; }
+  .block.activation .block-title { color: #3a3000; }
+
+  .block.revision { border-left-color: #00a896; background: rgba(0,168,150,0.06); }
+  .block.revision .block-type { color: #00806e; }
+  .block.revision .block-title { color: #004d44; }
+
+  .block.pyq { border-left-color: var(--red); background: rgba(255,69,69,0.05); }
+  .block.pyq .block-type { color: var(--red); }
+  .block.pyq .block-title { color: #8a0000; }
+
+  .block.mtp { border-left-color: var(--green); background: rgba(45,204,112,0.06); }
+  .block.mtp .block-type { color: #1a8a4a; }
+  .block.mtp .block-title { color: #0d5530; }
+
+  .block.break { border-left-color: var(--border); background: transparent; }
+  .block.break .block-type { color: var(--muted); }
+  .block.break .block-title { color: var(--muted); font-weight: 400; }
+  .block.break:hover { background: rgba(0,0,0,0.02); }
+
+  .block.meal { border-left-color: var(--orange); background: rgba(255,140,0,0.06); }
+  .block.meal .block-type { color: #b06000; }
+  .block.meal .block-title { color: #6a3800; }
+
+  .block.class { border-left-color: #aa44dd; background: rgba(170,68,221,0.05); }
+  .block.class .block-type { color: #8833bb; }
+  .block.class .block-title { color: #551a77; }
+
+  .block.wind { border-left-color: #aaa89e; background: rgba(170,168,158,0.07); }
+  .block.wind .block-type { color: #888880; }
+  .block.wind .block-title { color: var(--muted); font-weight: 400; }
+
+  .block.sleep { border-left-color: #1c6aff; background: rgba(28,106,255,0.05); }
+  .block.sleep .block-type { color: #1c4acc; }
+  .block.sleep .block-title { color: #0d2266; }
+
+  /* ===== LEGEND ===== */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 40px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* ===== FOOTNOTES ===== */
+  .footnotes {
+    padding: 32px 40px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    background: var(--dark);
+  }
+
+  .footnote-section h3 {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 12px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .footnote-section p, .footnote-section li {
+    font-size: 11px;
+    color: var(--muted-dark);
+    line-height: 1.8;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .footnote-section ul { padding-left: 14px; }
+  .footnote-section li { margin-bottom: 4px; }
+
+  /* ===========================
+     TRACKER SHARED STYLES
+  =========================== */
+  .tracker-page {
+    padding: 32px 40px;
+    max-width: 1000px;
+  }
+
+  .tracker-section-title {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 2px;
+    letter-spacing: -1px;
+  }
+
+  .tracker-section-sub {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .tracker-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .tracker-card-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .field-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin-bottom: 12px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .field-group label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .field-group input,
+  .field-group select,
+  .field-group textarea {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 10px 12px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+    border-radius: 6px;
+  }
+
+  .field-group input:focus,
+  .field-group select:focus,
+  .field-group textarea:focus {
+    border-color: var(--dark);
+    box-shadow: 0 0 0 3px rgba(232,255,71,0.3);
+  }
+
+  .field-group select option { background: #fff; color: #1c1c1a; }
+
+  .btn {
+    padding: 11px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: all 0.18s;
+    white-space: nowrap;
+    border-radius: 6px;
+  }
+
+  .btn-primary {
+    background: var(--yellow);
+    color: #1a1a00;
+  }
+
+  .btn-primary:hover { background: var(--yellow-deep); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(200,220,0,0.35); }
+
+  .btn-danger {
+    background: transparent;
+    color: var(--red);
+    border: 1.5px solid var(--red);
+    font-size: 9px;
+    padding: 5px 11px;
+    border-radius: 4px;
+  }
+
+  .btn-danger:hover { background: rgba(255,69,69,0.08); }
+
+  .btn-sm { padding: 7px 14px; font-size: 10px; }
+
+  /* ===========================
+     DAILY LOG TRACKER
+  =========================== */
+  .alert-banner {
+    background: rgba(255,69,69,0.07);
+    border: 1.5px solid rgba(255,69,69,0.25);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 8px;
+  }
+
+  .alert-banner .alert-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: pulse 1.5s infinite;
+  }
+
+  .alert-banner .alert-text { font-size: 11px; color: var(--red); font-family: 'DM Mono', monospace; }
+
+  .log-entry {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    transition: box-shadow 0.15s;
+  }
+
+  .log-entry:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
+
+  .log-entry.missed { border-left: 4px solid var(--red); }
+  .log-entry.done { border-left: 4px solid var(--green); }
+  .log-entry.partial { border-left: 4px solid var(--orange); }
+
+  .log-entry-date { font-size: 12px; color: var(--dark); font-weight: 700; min-width: 90px; }
+
+  .log-entry-content {
+    flex: 1;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .log-entry-status {
+    font-size: 9px;
+    padding: 4px 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .status-done { background: rgba(45,204,112,0.12); color: #1a8a4a; }
+  .status-missed { background: rgba(255,69,69,0.1); color: var(--red); }
+  .status-partial { background: rgba(255,140,0,0.1); color: var(--orange); }
+
+  /* ===========================
+     REVISION TRACKER
+  =========================== */
+  .revision-rule-box {
+    background: var(--yellow);
+    border: none;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-radius: 10px;
+  }
+
+  .revision-rule-icon { font-size: 22px; line-height: 1; }
+
+  .revision-rule-text { font-size: 11px; color: #3a3a00; line-height: 1.7; font-family: 'DM Mono', monospace; }
+
+  .revision-rule-text strong { color: #1a1a00; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 800; }
+
+  .progress-bar-wrap {
+    background: var(--border);
+    height: 5px;
+    width: 100%;
+    margin-top: 8px;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    transition: width 0.5s ease;
+    max-width: 100%;
+    border-radius: 3px;
+  }
+
+  .progress-bar-fill.good { background: var(--green); }
+  .progress-bar-fill.warn { background: var(--orange); }
+  .progress-bar-fill.bad { background: var(--red); }
+
+  .revision-entry {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    transition: box-shadow 0.15s;
+  }
+
+  .revision-entry:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
+
+  .revision-entry-left { flex: 1; }
+  .revision-entry-date { font-size: 10px; color: var(--muted); margin-bottom: 3px; font-family: 'DM Mono', monospace; }
+  .revision-entry-topic { font-size: 13px; color: var(--dark); font-weight: 600; margin-bottom: 2px; }
+  .revision-entry-subject { font-size: 10px; color: var(--blue); font-family: 'DM Mono', monospace; }
+
+  .revision-entry-right { text-align: right; }
+  .revision-entry-time { font-size: 22px; color: var(--dark); font-weight: 800; line-height: 1; }
+  .revision-entry-label { font-size: 9px; color: var(--muted); letter-spacing: 1px; font-family: 'DM Mono', monospace; }
+  .revision-entry-status { font-size: 9px; margin-top: 4px; font-family: 'DM Mono', monospace; }
+  .revision-entry-status.met { color: var(--green); }
+  .revision-entry-status.unmet { color: var(--red); }
+
+  /* ===========================
+     PYQ / TEST TRACKER
+  =========================== */
+  .pyq-streak-box {
+    background: var(--dark);
+    border: none;
+    border-radius: 12px;
+    padding: 22px 28px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .streak-num {
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--yellow);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .streak-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted-dark);
+    margin-top: 4px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .pyq-entry {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    transition: box-shadow 0.15s;
+  }
+
+  .pyq-entry:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
+
+  .pyq-entry-date { font-size: 12px; color: var(--dark); font-weight: 700; min-width: 90px; }
+  .pyq-entry-subject { font-size: 11px; color: var(--blue); font-family: 'DM Mono', monospace; }
+  .pyq-entry-q { font-size: 26px; color: var(--dark); font-weight: 900; letter-spacing: -1px; }
+  .pyq-entry-qlabel { font-size: 9px; color: var(--muted); letter-spacing: 1px; text-align: center; font-family: 'DM Mono', monospace; }
+  .pyq-entry-note { font-size: 10px; color: var(--muted); flex: 1; font-family: 'DM Mono', monospace; }
+
+  .toggle-btn {
+    display: flex;
+    width: 48px;
+    height: 26px;
+    background: var(--border);
+    border-radius: 13px;
+    cursor: pointer;
+    position: relative;
+    border: none;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+
+  .toggle-btn.on { background: var(--green); }
+
+  .toggle-knob {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: left 0.2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+
+  .toggle-btn.on .toggle-knob { left: 25px; }
+
+  /* ===== SUMMARY GRID ===== */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+    transition: box-shadow 0.15s;
+  }
+
+  .summary-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
+
+  /* First summary card gets yellow treatment */
+  .summary-card:first-child {
+    background: var(--yellow);
+    border-color: var(--yellow-deep);
+  }
+
+  .summary-card:first-child .summary-card-num { color: #1a1a00 !important; }
+  .summary-card:first-child .summary-card-label { color: #5a5a00; }
+
+  .summary-card-num {
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--dark);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .summary-card-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 5px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .empty-state .empty-icon { font-size: 36px; margin-bottom: 12px; opacity: 0.35; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 36px 20px 24px; }
+    .schedule { padding: 0 16px 28px; }
+    .case-header { padding: 20px 16px 16px; }
+    .legend { padding: 14px 16px; }
+    .footnotes { padding: 24px 16px; }
+    .schedule-grid { grid-template-columns: 62px 1fr; }
+    .tracker-page { padding: 20px 16px; }
+    .field-row { flex-direction: column; }
+    .field-group { min-width: 100%; }
+    .main-nav-tab { padding: 13px 16px; font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">Elite Study Architecture</div>
+  <h1>ESE × IIT Delhi<br><span>Performance Schedule</span></h1>
+  <p class="subtitle">Built on sleep biology, cognitive load theory, and transition fatigue science — not inspiration.</p>
+</div>
+
+<div class="principles">
+  <div class="principle">
+    <div class="principle-label">Daily ESE Target</div>
+    <div class="principle-val">8–10 hrs</div>
+  </div>
+  <div class="principle">
+    <div class="principle-label">MTP / Thesis</div>
+    <div class="principle-val">2 hrs</div>
+  </div>
+  <div class="principle">
+    <div class="principle-label">Sleep Window</div>
+    <div class="principle-val">6.5–7 hrs</div>
+  </div>
+  <div class="principle">
+    <div class="principle-label">Post-Class Buffer</div>
+    <div class="principle-val">30 min</div>
+  </div>
+  <div class="principle">
+    <div class="principle-label">Deep Work Blocks</div>
+    <div class="principle-val">90 min max</div>
+  </div>
+  <div class="principle">
+    <div class="principle-label">Revision Rule</div>
+    <div class="principle-val">≥20% of plan</div>
+  </div>
+</div>
+
+<!-- MAIN NAVIGATION -->
+<div class="main-nav">
+  <button class="main-nav-tab active" onclick="switchMain('schedule')">📅 Schedule</button>
+  <button class="main-nav-tab" onclick="switchMain('daily')">📝 Daily Log</button>
+  <button class="main-nav-tab" onclick="switchMain('revision')">🔁 Revision Tracker</button>
+  <button class="main-nav-tab" onclick="switchMain('pyq')">🎯 PYQ / Test Tracker</button>
+</div>
+
+<!-- ========================= SCHEDULE PANEL ========================= -->
+<div class="main-panel active" id="panel-schedule">
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#7c6fff"></div>Deep Work</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#c8a96e"></div>Activation Study</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#4ecdc4"></div>Revision</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#ff6b6b"></div>PYQ Solving</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#69db7c"></div>MTP / Thesis</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#ffa94d"></div>Meal</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#da77f2"></div>Class</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#868e96"></div>Wind Down / Break</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#74c0fc"></div>Sleep</div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-case="1" onclick="switchCase(1)">Case 1 — No Classes</button>
+  <button class="tab" data-case="2" onclick="switchCase(2)">Case 2 — 8:00 AM + 5:00 PM</button>
+  <button class="tab" data-case="3" onclick="switchCase(3)">Case 3 — 9:30 AM + 5:00 PM</button>
+</div>
+
+<!-- CASE 1 -->
+<div class="case-panel active" id="case-panel-1">
+  <div class="case-header" data-case="1">
+    <div>
+      <div class="case-title">Case 1 — No Morning, No Evening Class</div>
+      <div class="case-meta">Full autonomy day · Maximum deep work capacity · Ideal for new topics + PYQ marathons</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num" style="color:var(--case1)">9.5h</div>
+        <div class="stat-label">ESE Study</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" style="color:var(--green)">2h</div>
+        <div class="stat-label">MTP Work</div>
+      </div>
+    </div>
+  </div>
+  <div class="schedule">
+    <div class="schedule-grid">
+      <div class="time-col">
+        <div class="time-label">5:45 AM</div><div class="time-label">6:00 AM</div><div class="time-label">6:45 AM</div>
+        <div class="time-label">8:00 AM</div><div class="time-label">9:30 AM</div><div class="time-label">9:45 AM</div>
+        <div class="time-label">11:15 AM</div><div class="time-label">11:30 AM</div><div class="time-label">1:00 PM</div>
+        <div class="time-label">1:45 PM</div><div class="time-label">3:00 PM</div><div class="time-label">3:15 PM</div>
+        <div class="time-label">4:45 PM</div><div class="time-label">5:00 PM</div><div class="time-label">6:00 PM</div>
+        <div class="time-label">6:15 PM</div><div class="time-label">7:45 PM</div><div class="time-label">8:00 PM</div>
+        <div class="time-label">9:30 PM</div><div class="time-label">10:00 PM</div><div class="time-label">11:00 PM</div>
+        <div class="time-label">11:30 PM</div>
+      </div>
+      <div class="blocks-col">
+        <div class="block break"><div class="block-type">Wake + Activation</div><div class="block-title">Wake up · freshen · light walk or stretching</div><div class="block-detail">No phone. Let the brain warm up naturally. Hydrate.</div><div class="block-duration">15 min</div></div>
+        <div class="block activation"><div class="block-type">Activation Study</div><div class="block-title">Active Recall / Flashcards / Yesterday's Notes Review</div><div class="block-detail">Low-resistance, high-engagement. Formula recall, short numericals, concept maps. NOT passive reading.</div><div class="block-duration">45 min</div></div>
+        <div class="block deep-work"><div class="block-type">Deep Work Block 1</div><div class="block-title">ESE Core Subject — New Topic or Challenging Chapter</div><div class="block-detail">Brain at 70–100% capacity. Hardest syllabus material: circuits, machines, control systems. No distractions.</div><div class="block-duration">90 min</div></div>
+        <div class="block break"><div class="block-type">Break</div><div class="block-title">15 min screen-free break</div><div class="block-detail">Walk, stretch, breathing. No scrolling. Reset for next block.</div><div class="block-duration">15 min</div></div>
+        <div class="block deep-work"><div class="block-type">Deep Work Block 2</div><div class="block-title">ESE Core Subject — Continuation / Next Topic</div><div class="block-detail">Continue from Block 1 or new subject. End with 5-min self-quiz before stopping.</div><div class="block-duration">90 min</div></div>
+        <div class="block break"><div class="block-type">Short Break</div><div class="block-title">Transition + freshen up</div><div class="block-detail">15 min. Prep for lunch.</div><div class="block-duration">15 min</div></div>
+        <div class="block meal"><div class="block-type">Lunch</div><div class="block-title">Lunch — 1:00 PM</div><div class="block-detail">Proper meal. Avoid heavy carbs — post-lunch energy crash is real.</div><div class="block-duration">45 min</div></div>
+        <div class="block mtp"><div class="block-type">MTP / Thesis</div><div class="block-title">M.Tech Project Work</div><div class="block-detail">Literature review, simulations, writing. Use post-lunch window when ESE focus is lower but structured work is still doable.</div><div class="block-duration">75 min</div></div>
+        <div class="block revision"><div class="block-type">Revision Block</div><div class="block-title">Previous Topic Revision + Formula Consolidation</div><div class="block-detail">Spaced repetition of last 3–5 topics. Mind maps, summary sheets.</div><div class="block-duration">45 min</div></div>
+        <div class="block break"><div class="block-type">Recovery Break</div><div class="block-title">15-min physical recovery</div><div class="block-detail">Walk, light exercise, or nap (max 20 min) if needed. Critical to reset cortisol.</div><div class="block-duration">15 min</div></div>
+        <div class="block pyq"><div class="block-type">PYQ Solving Block</div><div class="block-title">ESE Previous Year Questions — Timed Practice</div><div class="block-detail">90 min focused solving. Set 30-min segments. Mark weak areas. Do NOT look at solutions mid-attempt.</div><div class="block-duration">90 min</div></div>
+        <div class="block break"><div class="block-type">Evening Break</div><div class="block-title">Physical activity + fresh air</div><div class="block-detail">Walk, sports, or gym. Non-negotiable. Protects evening study quality.</div><div class="block-duration">60 min</div></div>
+        <div class="block deep-work"><div class="block-type">Deep Work Block 3</div><div class="block-title">ESE — Second Subject Deep Dive</div><div class="block-detail">After physical reset, focus is restored. Use for second major ESE subject: GS, math, or engineering subject.</div><div class="block-duration">90 min</div></div>
+        <div class="block mtp"><div class="block-type">MTP / Thesis</div><div class="block-title">MTP Writing / Advisor Prep</div><div class="block-detail">Documentation, report writing, result compilation. Low-noise, structured work.</div><div class="block-duration">45 min</div></div>
+        <div class="block meal"><div class="block-type">Dinner</div><div class="block-title">Dinner — 9:30 PM</div><div class="block-detail">Proper meal. Unwind slightly. Avoid heavy screen time.</div><div class="block-duration">30 min</div></div>
+        <div class="block revision"><div class="block-type">Wind-Down Revision</div><div class="block-title">Light Revision — Today's Topics Summary</div><div class="block-detail">Review your own notes, not new material. Consolidate what was studied today. Dim light.</div><div class="block-duration">60 min</div></div>
+        <div class="block wind"><div class="block-type">Wind Down</div><div class="block-title">Shutdown ritual + Tomorrow's plan</div><div class="block-detail">Write next day's 3 priorities. No new learning. Relax.</div><div class="block-duration">30 min</div></div>
+        <div class="block sleep"><div class="block-type">Sleep</div><div class="block-title">Sleep — 12:00 AM → 5:45 AM</div><div class="block-detail">~5h45min core sleep. Non-negotiable. Sleep is when memory consolidation happens.</div><div class="block-duration">5h 45min</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CASE 2 -->
+<div class="case-panel" id="case-panel-2">
+  <div class="case-header" data-case="2">
+    <div>
+      <div class="case-title">Case 2 — Morning 8:00 AM + Evening 5:00 PM Classes</div>
+      <div class="case-meta">Most fragmented day · Two hard class barriers · Requires tight block discipline</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num" style="color:var(--case2)">8h</div><div class="stat-label">ESE Study</div></div>
+      <div class="stat"><div class="stat-num" style="color:var(--green)">2h</div><div class="stat-label">MTP Work</div></div>
+    </div>
+  </div>
+  <div class="schedule">
+    <div class="schedule-grid">
+      <div class="time-col">
+        <div class="time-label">5:30 AM</div><div class="time-label">5:45 AM</div><div class="time-label">6:00 AM</div>
+        <div class="time-label">7:15 AM</div><div class="time-label">7:30 AM</div><div class="time-label">8:00 AM</div>
+        <div class="time-label">9:30 AM</div><div class="time-label">10:00 AM</div><div class="time-label">11:30 AM</div>
+        <div class="time-label">11:45 AM</div><div class="time-label">12:30 PM</div><div class="time-label">1:15 PM</div>
+        <div class="time-label">2:30 PM</div><div class="time-label">2:45 PM</div><div class="time-label">4:15 PM</div>
+        <div class="time-label">4:30 PM</div><div class="time-label">5:00 PM</div><div class="time-label">6:30 PM</div>
+        <div class="time-label">7:00 PM</div><div class="time-label">8:30 PM</div><div class="time-label">8:45 PM</div>
+        <div class="time-label">9:30 PM</div><div class="time-label">10:00 PM</div><div class="time-label">11:30 PM</div>
+        <div class="time-label">12:00 AM</div>
+      </div>
+      <div class="blocks-col">
+        <div class="block break"><div class="block-type">Wake + Morning Ritual</div><div class="block-title">Wake up, freshen, hydrate</div><div class="block-detail">Quick and minimal. Light is essential — face sunlight to kill sleep inertia.</div><div class="block-duration">15 min</div></div>
+        <div class="block activation"><div class="block-type">Activation Study</div><div class="block-title">Active Recall — Flashcards / Short numericals</div><div class="block-detail">High engagement, low cognitive resistance. Warm the brain before class. Avoid passive reading.</div><div class="block-duration">75 min</div></div>
+        <div class="block break"><div class="block-type">Commute Prep</div><div class="block-title">Get ready + travel to class</div><div class="block-detail">Listen to ESE concepts (audio if available) or nothing — don't fragment attention.</div><div class="block-duration">30 min</div></div>
+        <div class="block class"><div class="block-type">M.Tech Class</div><div class="block-title">Morning Class — 8:00 AM to 9:30 AM</div><div class="block-detail">Attend actively. Take notes. Do not study ESE during class — poor ROI.</div><div class="block-duration">90 min</div></div>
+        <div class="block break"><div class="block-type">Post-Class Reset</div><div class="block-title">Transition buffer — settle, hydrate, refocus</div><div class="block-detail">Class-to-deep-work transition takes 30 min minimum. Do not fight this. Use it intentionally.</div><div class="block-duration">30 min</div></div>
+        <div class="block deep-work"><div class="block-type">Deep Work Block 1</div><div class="block-title">ESE Core Subject — Heavy Theory / New Chapter</div><div class="block-detail">Post-reset, brain is primed. Full 90-min uninterrupted. Phone in another room.</div><div class="block-duration">90 min</div></div>
+        <div class="block break"><div class="block-type">Short Break</div><div class="block-title">10–15 min — stretch, walk</div><div class="block-duration">15 min</div></div>
+        <div class="block meal"><div class="block-type">Lunch</div><div class="block-title">Lunch — 12:30 PM</div><div class="block-detail">Class day lunch timing. Light, balanced meal. Avoid rice-heavy food — reduces afternoon sharpness.</div><div class="block-duration">45 min</div></div>
+        <div class="block mtp"><div class="block-type">MTP / Thesis</div><div class="block-title">M.Tech Project Work — Simulations / Writing</div><div class="block-detail">Post-lunch is lower ESE focus time. Use it for structured MTP output: literature, results, code.</div><div class="block-duration">75 min</div></div>
+        <div class="block pyq"><div class="block-type">PYQ Solving</div><div class="block-title">ESE PYQ — Timed Practice Block</div><div class="block-detail">90 min. Treat like exam. Set a timer. Mark every uncertain answer. Review after, not during.</div><div class="block-duration">90 min</div></div>
+        <div class="block break"><div class="block-type">Pre-Class Break</div><div class="block-title">30 min buffer before evening class</div><div class="block-detail">Wind down study. Freshen up. Mentally shift to class mode.</div><div class="block-duration">30 min</div></div>
+        <div class="block class"><div class="block-type">M.Tech Class</div><div class="block-title">Evening Class — 5:00 PM to 6:30 PM</div><div class="block-detail">Stay engaged. Any ESE connection = extra retention. Note questions for MTP advisor.</div><div class="block-duration">90 min</div></div>
+        <div class="block break"><div class="block-type">Post-Class Recovery</div><div class="block-title">Walk / Physical recovery / Dinner prep</div><div class="block-detail">30-min transition + physical movement. Resets evening cognitive capacity.</div><div class="block-duration">30 min</div></div>
+        <div class="block deep-work"><div class="block-type">Deep Work Block 2</div><div class="block-title">ESE — Second Major Subject</div><div class="block-detail">Evening reset window. GS, aptitude, math, or second engineering subject. Strong 90-min block.</div><div class="block-duration">90 min</div></div>
+        <div class="block mtp"><div class="block-type">MTP Wrap-Up</div><div class="block-title">MTP Documentation / Next Step Planning</div><div class="block-detail">Low-intensity MTP work: writing, organizing results, notes. Completes the 2-hr daily MTP target.</div><div class="block-duration">45 min</div></div>
+        <div class="block meal"><div class="block-type">Dinner</div><div class="block-title">Dinner — 9:30 PM</div><div class="block-detail">Full meal. Decompress. Avoid screens for first 10 minutes after dinner.</div><div class="block-duration">30 min</div></div>
+        <div class="block revision"><div class="block-type">Wind-Down Revision</div><div class="block-title">Light Revision — Today's Topics + Error Log</div><div class="block-detail">Review your PYQ errors from earlier. Mark patterns. 90-min max — start shutting down brain after.</div><div class="block-duration">90 min</div></div>
+        <div class="block wind"><div class="block-type">Wind Down</div><div class="block-title">Shutdown + Plan Tomorrow</div><div class="block-detail">3 priorities for tomorrow. Close all tabs mentally. No ESE content after this point.</div><div class="block-duration">30 min</div></div>
+        <div class="block sleep"><div class="block-type">Sleep</div><div class="block-title">Sleep — 12:00 AM → 5:30 AM</div><div class="block-detail">5.5 hrs. On class days this is the floor. Guard it fiercely. Memory consolidation is non-optional.</div><div class="block-duration">5h 30min</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CASE 3 -->
+<div class="case-panel" id="case-panel-3">
+  <div class="case-header" data-case="3">
+    <div>
+      <div class="case-title">Case 3 — Morning 9:30 AM + Evening 5:00 PM Classes</div>
+      <div class="case-meta">Moderate fragmentation · Better morning window · Evening identical to Case 2</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num" style="color:var(--case3)">8.5h</div><div class="stat-label">ESE Study</div></div>
+      <div class="stat"><div class="stat-num" style="color:var(--green)">2h</div><div class="stat-label">MTP Work</div></div>
+    </div>
+  </div>
+  <div class="schedule">
+    <div class="schedule-grid">
+      <div class="time-col">
+        <div class="time-label">6:00 AM</div><div class="time-label">6:15 AM</div><div class="time-label">7:00 AM</div>
+        <div class="time-label">8:30 AM</div><div class="time-label">9:00 AM</div><div class="time-label">9:30 AM</div>
+        <div class="time-label">11:00 AM</div><div class="time-label">11:30 AM</div><div class="time-label">12:30 PM</div>
+        <div class="time-label">1:15 PM</div><div class="time-label">2:30 PM</div><div class="time-label">2:45 PM</div>
+        <div class="time-label">4:15 PM</div><div class="time-label">4:30 PM</div><div class="time-label">5:00 PM</div>
+        <div class="time-label">6:30 PM</div><div class="time-label">7:00 PM</div><div class="time-label">8:30 PM</div>
+        <div class="time-label">8:45 PM</div><div class="time-label">9:30 PM</div><div class="time-label">10:00 PM</div>
+        <div class="time-label">11:30 PM</div><div class="time-label">12:00 AM</div>
+      </div>
+      <div class="blocks-col">
+        <div class="block break"><div class="block-type">Wake + Morning Ritual</div><div class="block-title">Wake up, freshen, hydrate, light walk</div><div class="block-detail">Later wake — natural alignment with body rhythm. Avoid phone for 15 min after waking.</div><div class="block-duration">15 min</div></div>
+        <div class="block activation"><div class="block-type">Activation Study</div><div class="block-title">Active Recall + Short Numericals</div><div class="block-detail">Best morning window in Case 3. Use it for high-engagement activation — solve, don't just read.</div><div class="block-duration">45 min</div></div>
+        <div class="block deep-work"><div class="block-type">Deep Work Block 1</div><div class="block-title">ESE Core Subject — New or Hard Chapter</div><div class="block-detail">90 min of peak morning cognition before class fragments the day. Highest quality work of the day.</div><div class="block-duration">90 min</div></div>
+        <div class="block break"><div class="block-type">Pre-Class Prep</div><div class="block-title">Get ready, commute to class</div><div class="block-detail">Wind down study mode. Do not start new ESE topic — interrupted learning is worse than no learning.</div><div class="block-duration">30 min</div></div>
+        <div class="block class"><div class="block-type">M.Tech Class</div><div class="block-title">Morning Class — 9:30 AM to 11:00 AM</div><div class="block-detail">Attend, engage, take notes. Every MTP insight saves time on thesis later.</div><div class="block-duration">90 min</div></div>
+        <div class="block break"><div class="block-type">Post-Class Reset</div><div class="block-title">30-min transition — settle and refocus</div><div class="block-detail">Walk back, hydrate, 5-min review of class notes. Mandatory reset before deep work resumes.</div><div class="block-duration">30 min</div></div>
+        <div class="block meal"><div class="block-type">Lunch</div><div class="block-title">Lunch — 12:30 PM (class day)</div><div class="block-detail">45 min. Eat well. Don't eat at desk. Physical break improves afternoon output quality.</div><div class="block-duration">45 min</div></div>
+        <div class="block mtp"><div class="block-type">MTP / Thesis</div><div class="block-title">M.Tech Project Work</div><div class="block-detail">Post-lunch structured work. Simulations, literature review, analysis. 75 min solid output.</div><div class="block-duration">75 min</div></div>
+        <div class="block pyq"><div class="block-type">PYQ Solving</div><div class="block-title">ESE Previous Year Questions — Timed Block</div><div class="block-detail">90 min timed. Split into 2 × 45-min segments if needed. Error analysis after, not during.</div><div class="block-duration">90 min</div></div>
+        <div class="block break"><div class="block-type">Pre-Class Buffer</div><div class="block-title">Mental reset before evening class</div><div class="block-detail">30 min. No new ESE study. Transition to class mindset.</div><div class="block-duration">30 min</div></div>
+        <div class="block class"><div class="block-type">M.Tech Class</div><div class="block-title">Evening Class — 5:00 PM to 6:30 PM</div><div class="block-detail">Same as Case 2. Active engagement. Note thesis-relevant content.</div><div class="block-duration">90 min</div></div>
+        <div class="block break"><div class="block-type">Post-Class Recovery</div><div class="block-title">Walk / Physical break</div><div class="block-detail">Non-negotiable 30-min physical reset. This unlocks evening study quality. Do not skip.</div><div class="block-duration">30 min</div></div>
+        <div class="block deep-work"><div class="block-type">Deep Work Block 2</div><div class="block-title">ESE — Revision-Heavy Subject or Weak Area</div><div class="block-detail">Evening block. Use for revision of earlier topics, OR a subject requiring medium effort. 90 min max.</div><div class="block-duration">90 min</div></div>
+        <div class="block mtp"><div class="block-type">MTP Wrap-Up</div><div class="block-title">MTP Writing / Documentation</div><div class="block-detail">Complete daily 2h MTP target. Writing, diagrams, result tables. Low-intensity structured output.</div><div class="block-duration">45 min</div></div>
+        <div class="block meal"><div class="block-type">Dinner</div><div class="block-title">Dinner — 9:30 PM</div><div class="block-detail">Full meal. Unplug briefly. Gratitude or journaling if helpful.</div><div class="block-duration">30 min</div></div>
+        <div class="block revision"><div class="block-type">Wind-Down Revision</div><div class="block-title">Light Revision — Day's Summary + Error Log</div><div class="block-detail">Review today's topics in your own notes. Not new material. Brain converts short-term to long-term memory best during drowsy states.</div><div class="block-duration">90 min</div></div>
+        <div class="block wind"><div class="block-type">Wind Down</div><div class="block-title">Shutdown Ritual + Tomorrow's 3 Priorities</div><div class="block-detail">Write plan, close books, relax. No ESE content after this point. Protect sleep onset.</div><div class="block-duration">30 min</div></div>
+        <div class="block sleep"><div class="block-type">Sleep</div><div class="block-title">Sleep — 12:00 AM → 6:00 AM</div><div class="block-detail">6 hrs. Best sleep schedule among the three cases. Protect it at all costs.</div><div class="block-duration">6h</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footnotes">
+  <div class="footnote-section">
+    <h3>Core Cognitive Principles</h3>
+    <ul>
+      <li>Never start new topics in last 60 min before sleep — consolidation only</li>
+      <li>Deep work blocks hard cap at 90 min — beyond that, retention drops sharply</li>
+      <li>Post-class 30-min buffer is scientifically grounded — context switching takes time</li>
+      <li>Activation study (not passive) in first waking hour prevents sleep inertia drag</li>
+      <li>Physical movement after evening class is non-negotiable for quality study</li>
+    </ul>
+  </div>
+  <div class="footnote-section">
+    <h3>PYQ Strategy</h3>
+    <ul>
+      <li>Treat PYQ blocks as mock exams, not casual practice</li>
+      <li>Never check answers mid-session — full attempt first</li>
+      <li>Maintain an error log — categorize by concept, not subject</li>
+      <li>Alternate between subjects each PYQ block (avoid familiarity bias)</li>
+      <li>Weekly: 1 full timed paper on Sunday — all subjects together</li>
+    </ul>
+  </div>
+  <div class="footnote-section">
+    <h3>Burnout Prevention Protocol</h3>
+    <ul>
+      <li>1 day/week (Sunday afternoon) = light revision only, no new topics</li>
+      <li>Track weekly hours, not daily — some days will underperform</li>
+      <li>Never compensate for a bad day by overworking the next</li>
+      <li>Sleep debt compounds — 1 lost hour = 2 days of reduced cognition</li>
+      <li>Visible progress tracking (topics completed) reduces anxiety loops</li>
+    </ul>
+  </div>
+  <div class="footnote-section">
+    <h3>MTP / ESE Balance</h3>
+    <ul>
+      <li>MTP scheduled in post-lunch low-energy window intentionally</li>
+      <li>MTP tasks should be pre-defined the night before — no decision fatigue</li>
+      <li>Advisor meetings best scheduled on Case 1 (no class) days</li>
+      <li>Never let MTP bleed into ESE deep work blocks — strict time boxing</li>
+      <li>Weekly MTP output goal: 1 section written OR 1 experiment run</li>
+    </ul>
+  </div>
+</div>
+
+</div><!-- end #panel-schedule -->
+
+<!-- ========================= DAILY LOG PANEL ========================= -->
+<div class="main-panel" id="panel-daily">
+  <div class="tracker-page">
+    <div class="tracker-section-title">Daily Study Log</div>
+    <div class="tracker-section-sub">Log today or any past missed day — never lose a day's record</div>
+
+    <div id="missed-banner" class="alert-banner" style="display:none;">
+      <div class="alert-dot"></div>
+      <div class="alert-text" id="missed-text">You have unreported days. Fill them in below.</div>
+    </div>
+
+    <div class="tracker-card">
+      <div class="tracker-card-title">Log Entry — Select Date</div>
+      <div class="field-row">
+        <div class="field-group" style="max-width:160px;">
+          <label>Date</label>
+          <input type="date" id="log-date">
+        </div>
+        <div class="field-group" style="max-width:140px;">
+          <label>Status</label>
+          <select id="log-status">
+            <option value="done">✅ Full Day Done</option>
+            <option value="partial">⚡ Partial Day</option>
+            <option value="missed">❌ Missed</option>
+          </select>
+        </div>
+        <div class="field-group" style="max-width:130px;">
+          <label>Hours Studied</label>
+          <input type="number" id="log-hours" min="0" max="16" step="0.5" placeholder="e.g. 8.5">
+        </div>
+        <div class="field-group" style="max-width:130px;">
+          <label>Case Type</label>
+          <select id="log-case">
+            <option value="1">Case 1 (No class)</option>
+            <option value="2">Case 2 (8AM+5PM)</option>
+            <option value="3">Case 3 (9:30AM+5PM)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label>Topics Covered</label>
+          <input type="text" id="log-topics" placeholder="e.g. Control Systems Ch3, GS Polity, EMF">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label>Notes / Reason (if missed)</label>
+          <input type="text" id="log-notes" placeholder="Optional notes">
+        </div>
+      </div>
+      <div class="field-row">
+        <button class="btn btn-primary" onclick="saveLogEntry()">Save Entry</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="tracker-card-title" style="margin-bottom:16px;">All Logged Days</div>
+    <div id="log-list"></div>
+  </div>
+</div>
+
+<!-- ========================= REVISION TRACKER PANEL ========================= -->
+<div class="main-panel" id="panel-revision">
+  <div class="tracker-page">
+    <div class="tracker-section-title">Revision Tracker</div>
+    <div class="tracker-section-sub">From Excel — tracks topics revised, time spent, and 20% rule compliance</div>
+
+    <div class="revision-rule-box">
+      <div class="revision-rule-icon">📐</div>
+      <div class="revision-rule-text">
+        <strong>The 20% Rule</strong><br>
+        Revision time must be ≥ 20% of your planned study hours for the day.<br>
+        Example: Plan = 9h → Minimum revision = <strong>1h 48min</strong>
+      </div>
+    </div>
+
+    <!-- Weekly summary -->
+    <div class="summary-grid" id="rev-summary-grid">
+      <div class="summary-card"><div class="summary-card-num" id="rev-total-days">0</div><div class="summary-card-label">Days Logged</div></div>
+      <div class="summary-card"><div class="summary-card-num" id="rev-total-hrs">0h</div><div class="summary-card-label">Total Revision</div></div>
+      <div class="summary-card"><div class="summary-card-num" id="rev-rule-met">0</div><div class="summary-card-label">20% Rule Met</div></div>
+      <div class="summary-card"><div class="summary-card-num" id="rev-avg">0%</div><div class="summary-card-label">Avg Revision %</div></div>
+    </div>
+
+    <div class="tracker-card">
+      <div class="tracker-card-title">Log Revision Session</div>
+      <div class="field-row">
+        <div class="field-group" style="max-width:160px;">
+          <label>Date</label>
+          <input type="date" id="rev-date">
+        </div>
+        <div class="field-group">
+          <label>Subject</label>
+          <select id="rev-subject">
+            <option value="Electrical Machines">Electrical Machines</option>
+            <option value="Power Systems">Power Systems</option>
+            <option value="Control Systems">Control Systems</option>
+            <option value="Analog Electronics">Analog Electronics</option>
+            <option value="Digital Electronics">Digital Electronics</option>
+            <option value="EMF / Electromagnetics">EMF / Electromagnetics</option>
+            <option value="Circuit Theory">Circuit Theory</option>
+            <option value="Measurements">Measurements</option>
+            <option value="Power Electronics">Power Electronics</option>
+            <option value="General Studies">General Studies</option>
+            <option value="Engineering Maths">Engineering Maths</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Topic / Chapter (from Excel)</label>
+          <input type="text" id="rev-topic" placeholder="e.g. DC Motor Characteristics Ch4">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group" style="max-width:130px;">
+          <label>Revision Time (min)</label>
+          <input type="number" id="rev-time" min="5" max="300" step="5" placeholder="e.g. 60">
+        </div>
+        <div class="field-group" style="max-width:130px;">
+          <label>Planned Study Hrs Today</label>
+          <input type="number" id="rev-plan-hrs" min="1" max="14" step="0.5" placeholder="e.g. 9">
+        </div>
+        <div class="field-group">
+          <label>Revision Type</label>
+          <select id="rev-type">
+            <option value="Formula Sheet">Formula Sheet</option>
+            <option value="Mind Map">Mind Map</option>
+            <option value="Re-read Notes">Re-read Notes</option>
+            <option value="Solved Examples">Solved Examples</option>
+            <option value="Active Recall">Active Recall</option>
+            <option value="Error Log Review">Error Log Review</option>
+          </select>
+        </div>
+      </div>
+      <div id="rev-rule-preview" style="display:none; margin-bottom:12px; padding:10px 14px; border:1px solid var(--border); font-size:11px;"></div>
+      <div class="field-row">
+        <button class="btn btn-primary" onclick="saveRevEntry()">Save Revision</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="tracker-card-title" style="margin-bottom:16px;">Revision History</div>
+    <div id="rev-list"></div>
+  </div>
+</div>
+
+<!-- ========================= PYQ TRACKER PANEL ========================= -->
+<div class="main-panel" id="panel-pyq">
+  <div class="tracker-page">
+    <div class="tracker-section-title">PYQ / Test Tracker</div>
+    <div class="tracker-section-sub">Daily test check — did you do PYQ today? how many questions?</div>
+
+    <div class="pyq-streak-box">
+      <div>
+        <div class="streak-num" id="pyq-streak">0</div>
+        <div class="streak-label">🔥 Day Streak</div>
+      </div>
+      <div>
+        <div class="streak-num" id="pyq-total-q" style="color:var(--accent)">0</div>
+        <div class="streak-label">Total Qs Solved</div>
+      </div>
+      <div>
+        <div class="streak-num" id="pyq-total-days" style="color:var(--accent2)">0</div>
+        <div class="streak-label">PYQ Days</div>
+      </div>
+      <div>
+        <div class="streak-num" id="pyq-avg-q" style="color:var(--accent3)">0</div>
+        <div class="streak-label">Avg Qs/Day</div>
+      </div>
+    </div>
+
+    <div class="tracker-card">
+      <div class="tracker-card-title">Log PYQ Session</div>
+      <div class="field-row">
+        <div class="field-group" style="max-width:160px;">
+          <label>Date</label>
+          <input type="date" id="pyq-date">
+        </div>
+        <div class="field-group">
+          <label>Subject</label>
+          <select id="pyq-subject">
+            <option value="Electrical Machines">Electrical Machines</option>
+            <option value="Power Systems">Power Systems</option>
+            <option value="Control Systems">Control Systems</option>
+            <option value="Analog Electronics">Analog Electronics</option>
+            <option value="Digital Electronics">Digital Electronics</option>
+            <option value="EMF / Electromagnetics">EMF / Electromagnetics</option>
+            <option value="Circuit Theory">Circuit Theory</option>
+            <option value="Measurements">Measurements</option>
+            <option value="Power Electronics">Power Electronics</option>
+            <option value="General Studies">General Studies</option>
+            <option value="Engineering Maths">Engineering Maths</option>
+            <option value="Mixed / Full Paper">Mixed / Full Paper</option>
+          </select>
+        </div>
+        <div class="field-group" style="max-width:130px;">
+          <label>Year of Paper</label>
+          <input type="text" id="pyq-year" placeholder="e.g. 2022">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group" style="max-width:130px;">
+          <label>Questions Solved</label>
+          <input type="number" id="pyq-qs" min="1" max="300" placeholder="e.g. 25">
+        </div>
+        <div class="field-group" style="max-width:130px;">
+          <label>Time Spent (min)</label>
+          <input type="number" id="pyq-time" min="10" max="300" step="5" placeholder="e.g. 90">
+        </div>
+        <div class="field-group" style="max-width:130px;">
+          <label>Accuracy (%)</label>
+          <input type="number" id="pyq-accuracy" min="0" max="100" placeholder="e.g. 72">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label>Weak Areas Identified</label>
+          <input type="text" id="pyq-weak" placeholder="e.g. Induction motor slip calculations, Bode plot margins">
+        </div>
+      </div>
+      <div class="field-row">
+        <button class="btn btn-primary" onclick="savePyqEntry()">Save PYQ Log</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Subject breakdown -->
+    <div class="tracker-card-title" style="margin-bottom:12px;">Subject-wise Questions Solved</div>
+    <div id="pyq-subject-breakdown" class="summary-grid" style="margin-bottom:28px;"></div>
+
+    <div class="tracker-card-title" style="margin-bottom:16px;">PYQ History</div>
+    <div id="pyq-list"></div>
+  </div>
+</div>
+
+<script>
+// =============================================
+// UTILITY
+// =============================================
+function todayStr() {
+  return new Date().toISOString().split('T')[0];
+}
+
+function fmtDate(d) {
+  if (!d) return '—';
+  const parts = d.split('-');
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${parts[2]} ${months[parseInt(parts[1])-1]} ${parts[0]}`;
+}
+
+function fmtMins(m) {
+  const h = Math.floor(m / 60);
+  const min = m % 60;
+  if (h === 0) return `${min}m`;
+  if (min === 0) return `${h}h`;
+  return `${h}h ${min}m`;
+}
+
+// =============================================
+// STORAGE
+// =============================================
+const KEYS = { logs: 'ese_daily_logs', revisions: 'ese_revisions', pyq: 'ese_pyq' };
+
+function loadData(key) {
+  try { return JSON.parse(localStorage.getItem(key)) || []; } catch(e) { return []; }
+}
+
+function saveData(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+// =============================================
+// NAVIGATION
+// =============================================
+function switchMain(name) {
+  document.querySelectorAll('.main-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.main-nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'daily') renderLogs();
+  if (name === 'revision') renderRevisions();
+  if (name === 'pyq') renderPyq();
+}
+
+function switchCase(n) {
+  document.querySelectorAll('.case-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('case-panel-' + n).classList.add('active');
+  document.querySelector('.tab[data-case="' + n + '"]').classList.add('active');
+}
+
+// =============================================
+// DAILY LOG
+// =============================================
+function initLogDate() {
+  document.getElementById('log-date').value = todayStr();
+}
+
+function checkMissedDays() {
+  const logs = loadData(KEYS.logs);
+  const loggedDates = new Set(logs.map(l => l.date));
+  const today = new Date();
+  const missed = [];
+  for (let i = 1; i <= 30; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const s = d.toISOString().split('T')[0];
+    if (!loggedDates.has(s)) missed.push(s);
+    else break; // stop at first logged day (don't go further back than gap)
+  }
+  // only show last contiguous missed days
+  const contiguousMissed = [];
+  for (let i = 1; i <= 30; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const s = d.toISOString().split('T')[0];
+    if (!loggedDates.has(s)) contiguousMissed.push(s);
+    else break;
+  }
+  const banner = document.getElementById('missed-banner');
+  const text = document.getElementById('missed-text');
+  if (contiguousMissed.length > 0) {
+    banner.style.display = 'flex';
+    text.textContent = `⚠ ${contiguousMissed.length} unreported day(s) — oldest: ${fmtDate(contiguousMissed[contiguousMissed.length-1])}. Use the date picker below to log them.`;
+  } else {
+    banner.style.display = 'none';
+  }
+}
+
+function saveLogEntry() {
+  const date = document.getElementById('log-date').value;
+  const status = document.getElementById('log-status').value;
+  const hours = parseFloat(document.getElementById('log-hours').value) || 0;
+  const caseType = document.getElementById('log-case').value;
+  const topics = document.getElementById('log-topics').value.trim();
+  const notes = document.getElementById('log-notes').value.trim();
+
+  if (!date) { alert('Please select a date.'); return; }
+
+  const logs = loadData(KEYS.logs);
+  const existing = logs.findIndex(l => l.date === date);
+  const entry = { date, status, hours, caseType, topics, notes, savedAt: Date.now() };
+
+  if (existing >= 0) {
+    if (!confirm(`Entry for ${fmtDate(date)} already exists. Overwrite?`)) return;
+    logs[existing] = entry;
+  } else {
+    logs.push(entry);
+  }
+
+  logs.sort((a, b) => b.date.localeCompare(a.date));
+  saveData(KEYS.logs, logs);
+
+  // clear fields
+  document.getElementById('log-hours').value = '';
+  document.getElementById('log-topics').value = '';
+  document.getElementById('log-notes').value = '';
+
+  renderLogs();
+  checkMissedDays();
+}
+
+function deleteLog(date) {
+  if (!confirm(`Delete entry for ${fmtDate(date)}?`)) return;
+  const logs = loadData(KEYS.logs).filter(l => l.date !== date);
+  saveData(KEYS.logs, logs);
+  renderLogs();
+  checkMissedDays();
+}
+
+function renderLogs() {
+  checkMissedDays();
+  const logs = loadData(KEYS.logs);
+  const el = document.getElementById('log-list');
+  if (logs.length === 0) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div>No entries yet. Start logging your days above.</div>';
+    return;
+  }
+  el.innerHTML = logs.map(l => `
+    <div class="log-entry ${l.status}">
+      <div class="log-entry-date">${fmtDate(l.date)}</div>
+      <div class="log-entry-content">
+        ${l.hours ? `<strong style="color:var(--text)">${l.hours}h studied</strong> &nbsp;` : ''}
+        ${l.caseType ? `Case ${l.caseType} &nbsp;` : ''}
+        ${l.topics ? `· ${l.topics}` : ''}
+        ${l.notes ? `<br><span style="color:var(--muted);font-size:10px;">${l.notes}</span>` : ''}
+      </div>
+      <span class="log-entry-status status-${l.status}">${l.status === 'done' ? '✅ Full' : l.status === 'partial' ? '⚡ Partial' : '❌ Missed'}</span>
+      <button class="btn btn-danger" onclick="deleteLog('${l.date}')">Delete</button>
+    </div>
+  `).join('');
+}
+
+// =============================================
+// REVISION TRACKER
+// =============================================
+function initRevDate() {
+  document.getElementById('rev-date').value = todayStr();
+}
+
+function updateRevPreview() {
+  const time = parseFloat(document.getElementById('rev-time').value) || 0;
+  const planHrs = parseFloat(document.getElementById('rev-plan-hrs').value) || 0;
+  const preview = document.getElementById('rev-rule-preview');
+
+  if (time > 0 && planHrs > 0) {
+    const planMins = planHrs * 60;
+    const target = planMins * 0.20;
+    const pct = ((time / planMins) * 100).toFixed(1);
+    const met = time >= target;
+    preview.style.display = 'block';
+    preview.style.borderColor = met ? 'var(--green)' : 'var(--red)';
+    preview.style.color = met ? 'var(--green)' : 'var(--red)';
+    preview.innerHTML = `
+      20% Rule Check: You logged <strong>${fmtMins(time)}</strong> revision out of ${planHrs}h plan<br>
+      Required minimum: <strong>${fmtMins(Math.ceil(target))}</strong> &nbsp;·&nbsp; You're at <strong>${pct}%</strong><br>
+      ${met ? '✅ Rule MET — great work!' : `❌ Rule NOT met — need ${fmtMins(Math.ceil(target - time))} more`}
+    `;
+  } else {
+    preview.style.display = 'none';
+  }
+}
+
+function saveRevEntry() {
+  const date = document.getElementById('rev-date').value;
+  const subject = document.getElementById('rev-subject').value;
+  const topic = document.getElementById('rev-topic').value.trim();
+  const time = parseInt(document.getElementById('rev-time').value) || 0;
+  const planHrs = parseFloat(document.getElementById('rev-plan-hrs').value) || 0;
+  const type = document.getElementById('rev-type').value;
+
+  if (!date || !topic || time <= 0) { alert('Please fill date, topic, and time.'); return; }
+
+  const ruleMet = planHrs > 0 ? (time >= planHrs * 60 * 0.20) : null;
+  const entry = { id: Date.now(), date, subject, topic, time, planHrs, type, ruleMet, savedAt: Date.now() };
+
+  const revisions = loadData(KEYS.revisions);
+  revisions.push(entry);
+  revisions.sort((a, b) => b.date.localeCompare(a.date));
+  saveData(KEYS.revisions, revisions);
+
+  document.getElementById('rev-topic').value = '';
+  document.getElementById('rev-time').value = '';
+  document.getElementById('rev-plan-hrs').value = '';
+  document.getElementById('rev-rule-preview').style.display = 'none';
+
+  renderRevisions();
+}
+
+function deleteRev(id) {
+  if (!confirm('Delete this revision entry?')) return;
+  const revisions = loadData(KEYS.revisions).filter(r => r.id !== id);
+  saveData(KEYS.revisions, revisions);
+  renderRevisions();
+}
+
+function renderRevisions() {
+  const revisions = loadData(KEYS.revisions);
+
+  // summary
+  const totalMins = revisions.reduce((s, r) => s + r.time, 0);
+  const metCount = revisions.filter(r => r.ruleMet === true).length;
+  const withPlan = revisions.filter(r => r.planHrs > 0);
+  const avgPct = withPlan.length > 0
+    ? (withPlan.reduce((s, r) => s + (r.time / (r.planHrs * 60) * 100), 0) / withPlan.length).toFixed(0)
+    : 0;
+
+  document.getElementById('rev-total-days').textContent = revisions.length;
+  document.getElementById('rev-total-hrs').textContent = fmtMins(totalMins);
+  document.getElementById('rev-rule-met').textContent = metCount;
+  document.getElementById('rev-avg').textContent = avgPct + '%';
+
+  const el = document.getElementById('rev-list');
+  if (revisions.length === 0) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-icon">🔁</div>No revision sessions logged yet.</div>';
+    return;
+  }
+
+  el.innerHTML = revisions.map(r => {
+    const planMins = r.planHrs * 60;
+    const target = planMins * 0.20;
+    const pct = r.planHrs > 0 ? ((r.time / planMins) * 100).toFixed(1) : null;
+    const barPct = r.planHrs > 0 ? Math.min(100, (r.time / target) * 100) : 0;
+    const barClass = r.ruleMet === true ? 'good' : r.ruleMet === false ? (pct > 12 ? 'warn' : 'bad') : 'warn';
+
+    return `
+      <div class="revision-entry">
+        <div class="revision-entry-left">
+          <div class="revision-entry-date">${fmtDate(r.date)}</div>
+          <div class="revision-entry-topic">${r.topic}</div>
+          <div class="revision-entry-subject">${r.subject} &nbsp;·&nbsp; <span style="color:var(--muted)">${r.type}</span></div>
+          ${r.planHrs > 0 ? `
+            <div class="progress-bar-wrap" style="margin-top:8px;">
+              <div class="progress-bar-fill ${barClass}" style="width:${barPct}%"></div>
+            </div>
+            <div class="revision-entry-status ${r.ruleMet ? 'met' : 'unmet'}" style="margin-top:4px; font-size:9px;">
+              ${pct}% of plan &nbsp;·&nbsp; ${r.ruleMet ? '✅ 20% rule met' : '❌ 20% rule not met'}
+            </div>
+          ` : ''}
+        </div>
+        <div class="revision-entry-right">
+          <div class="revision-entry-time">${fmtMins(r.time)}</div>
+          <div class="revision-entry-label">revision</div>
+          <div style="margin-top:8px;"><button class="btn btn-danger" onclick="deleteRev(${r.id})">Del</button></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// =============================================
+// PYQ TRACKER
+// =============================================
+function initPyqDate() {
+  document.getElementById('pyq-date').value = todayStr();
+}
+
+function savePyqEntry() {
+  const date = document.getElementById('pyq-date').value;
+  const subject = document.getElementById('pyq-subject').value;
+  const year = document.getElementById('pyq-year').value.trim();
+  const qs = parseInt(document.getElementById('pyq-qs').value) || 0;
+  const time = parseInt(document.getElementById('pyq-time').value) || 0;
+  const accuracy = document.getElementById('pyq-accuracy').value;
+  const weak = document.getElementById('pyq-weak').value.trim();
+
+  if (!date || qs <= 0) { alert('Please fill date and questions solved.'); return; }
+
+  const entry = { id: Date.now(), date, subject, year, qs, time, accuracy, weak, savedAt: Date.now() };
+
+  const pyq = loadData(KEYS.pyq);
+  pyq.push(entry);
+  pyq.sort((a, b) => b.date.localeCompare(a.date));
+  saveData(KEYS.pyq, pyq);
+
+  document.getElementById('pyq-year').value = '';
+  document.getElementById('pyq-qs').value = '';
+  document.getElementById('pyq-time').value = '';
+  document.getElementById('pyq-accuracy').value = '';
+  document.getElementById('pyq-weak').value = '';
+
+  renderPyq();
+}
+
+function deletePyq(id) {
+  if (!confirm('Delete this PYQ entry?')) return;
+  const pyq = loadData(KEYS.pyq).filter(p => p.id !== id);
+  saveData(KEYS.pyq, pyq);
+  renderPyq();
+}
+
+function calcStreak(pyq) {
+  if (pyq.length === 0) return 0;
+  const dates = [...new Set(pyq.map(p => p.date))].sort((a, b) => b.localeCompare(a));
+  let streak = 0;
+  let current = new Date();
+  current.setHours(0,0,0,0);
+  for (const d of dates) {
+    const dd = new Date(d);
+    dd.setHours(0,0,0,0);
+    const diff = Math.round((current - dd) / 86400000);
+    if (diff === 0 || diff === streak) { streak++; current = dd; }
+    else break;
+  }
+  return streak;
+}
+
+function renderPyq() {
+  const pyq = loadData(KEYS.pyq);
+
+  const totalQ = pyq.reduce((s, p) => s + p.qs, 0);
+  const totalDays = new Set(pyq.map(p => p.date)).size;
+  const avgQ = totalDays > 0 ? Math.round(totalQ / totalDays) : 0;
+  const streak = calcStreak(pyq);
+
+  document.getElementById('pyq-streak').textContent = streak;
+  document.getElementById('pyq-total-q').textContent = totalQ;
+  document.getElementById('pyq-total-days').textContent = totalDays;
+  document.getElementById('pyq-avg-q').textContent = avgQ;
+
+  // subject breakdown
+  const subMap = {};
+  pyq.forEach(p => { subMap[p.subject] = (subMap[p.subject] || 0) + p.qs; });
+  const breakdown = document.getElementById('pyq-subject-breakdown');
+  if (Object.keys(subMap).length === 0) {
+    breakdown.innerHTML = '';
+  } else {
+    breakdown.innerHTML = Object.entries(subMap)
+      .sort((a,b) => b[1]-a[1])
+      .map(([sub, q]) => `<div class="summary-card"><div class="summary-card-num" style="color:var(--accent2);font-size:20px;">${q}</div><div class="summary-card-label">${sub}</div></div>`)
+      .join('');
+  }
+
+  const el = document.getElementById('pyq-list');
+  if (pyq.length === 0) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-icon">🎯</div>No PYQ sessions logged yet.</div>';
+    return;
+  }
+
+  el.innerHTML = pyq.map(p => `
+    <div class="pyq-entry">
+      <div class="pyq-entry-date">${fmtDate(p.date)}</div>
+      <div>
+        <div class="pyq-entry-subject">${p.subject}</div>
+        ${p.year ? `<div style="font-size:9px;color:var(--muted)">Year: ${p.year}</div>` : ''}
+      </div>
+      <div style="text-align:center;">
+        <div class="pyq-entry-q">${p.qs}</div>
+        <div class="pyq-entry-qlabel">Questions</div>
+      </div>
+      ${p.time ? `<div style="text-align:center;"><div style="font-family:'Syne',sans-serif;font-size:16px;color:var(--muted);">${fmtMins(p.time)}</div><div class="pyq-entry-qlabel">Time</div></div>` : ''}
+      ${p.accuracy ? `<div style="text-align:center;"><div style="font-family:'Syne',sans-serif;font-size:16px;color:var(--green);">${p.accuracy}%</div><div class="pyq-entry-qlabel">Accuracy</div></div>` : ''}
+      <div class="pyq-entry-note">${p.weak ? `<span style="color:var(--red);font-size:9px;">Weak: </span>${p.weak}` : ''}</div>
+      <button class="btn btn-danger" onclick="deletePyq(${p.id})">Del</button>
+    </div>
+  `).join('');
+}
+
+// =============================================
+// INIT
+// =============================================
+document.addEventListener('DOMContentLoaded', () => {
+  initLogDate();
+  initRevDate();
+  initPyqDate();
+
+  document.getElementById('rev-time').addEventListener('input', updateRevPreview);
+  document.getElementById('rev-plan-hrs').addEventListener('input', updateRevPreview);
+});
+</script>
+
+</body>
+</html>
